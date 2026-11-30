@@ -26,6 +26,10 @@ Optional `.env` settings: `DB_PATH` and `LEVELS_PATH`.
 
 ## Configure levels
 
-Edit `config/levels.yaml`. Each level requires `title`, `question`, and `answer`. `options` controls the inline answer buttons; if the correct answer is missing, it is added automatically. Each stage can also define `map_label` and `success_message`. Existing `time_limit_seconds` values are ignored.
+Edit `config/levels.yaml`. Each level requires `title`, `question`, and `answer`. `options` controls the inline answer buttons; if the correct answer is missing, it is added automatically. Each stage's optional `success_message` and `map_label` customize the player's journey.
 
 Commands: `/start`, `/stats`, `/leaderboard`.
+
+## Developer documentation
+
+Python modules, classes, and public methods use NumPy-style docstrings. Configuration and dependency files contain inline comments describing their purpose; this README documents setup and runtime configuration.

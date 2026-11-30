@@ -1,3 +1,9 @@
+"""Точка входа Telegram-бота superJourney.
+
+Модуль загружает конфигурацию и уровни, настраивает хранилище и запускает
+асинхронный опрос обновлений Telegram.
+"""
+
 import asyncio
 import logging
 
@@ -12,6 +18,11 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(
 
 
 async def main() -> None:
+    """Инициализировать приложение и обслуживать обновления Telegram.
+
+    Загружает настройки и уровни, подключает маршрутизатор путешествия,
+    а при завершении опроса закрывает HTTP-сессию бота.
+    """
     settings = get_settings()
     levels = load_riddles(settings.levels_path)
     repository = UserProgressRepository(settings.db_path)
@@ -29,6 +40,7 @@ async def main() -> None:
 
 
 def run() -> None:
+    """Запустить асинхронное приложение из синхронной точки входа."""
     asyncio.run(main())
 
 
